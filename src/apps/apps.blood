@@ -280,7 +280,7 @@ priv fn release_header(mut b: Buffer) {
     let left = cols[0].centered(29,7)
     b.paint(left,fg(coral()))
     BatatuiLogo { small: true }.render(left,mut b)
-    centered(mut b,left.row(4),"v0.1.0",fg(peach()))
+    centered(mut b,left.row(4),RELEASE_VERSION,fg(peach()))
     centered(mut b,left.row(6),"Built with Blood",fg(muted()))
     let rows = split(cols[1].inner(1,1),.Vertical,[.Fill(1),.Fill(1)],0)
     for i in 0..2 {

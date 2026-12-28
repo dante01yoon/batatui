@@ -1,5 +1,7 @@
 namespace batatui
 
+priv const RELEASE_VERSION: str = "v0.1.1"
+
 priv fn gallery(mut app: App, mut frame: Frame) {
     let a = frame.buffer.area
     frame.buffer.paint(a,blood_style())
@@ -7,7 +9,7 @@ priv fn gallery(mut app: App, mut frame: Frame) {
     let panels = split(a,.Vertical,[.Length(1),.Fill(1),.Length(1)],0)
     let section = if app.apps { "Apps" } else { "Widget examples" }
     let header = rich([span(" Batatui ",active_style()),
-        span("  $section   /   v0.1.0",fg(cream()))])
+        span("  $section   /   $RELEASE_VERSION",fg(cream()))])
     frame.render_widget(header,panels[0])
     let main = panels[1]
     let menu = main
